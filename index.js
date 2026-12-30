@@ -337,6 +337,25 @@ document.addEventListener('DOMContentLoaded', () => {
   // 11. PROJECT MODAL
   // ==========================================
   const projectData = {
+    'stone-lantern-courtyard': {
+      title: 'Stone Lantern Courtyard',
+      category: '3D Martial Arts Fighting Prototype',
+      image: 'assets/images/stone_lantern_courtyard.webp',
+      imageAlt: 'Two fighters face off in the lantern-lit courtyard beneath the round timer',
+      gallery: [
+        { src: 'assets/images/stone_lantern_courtyard.webp', alt: 'Two fighters face off in the lantern-lit courtyard beneath the round timer' },
+        { src: 'assets/images/stone_lantern_courtyard_result.webp', alt: 'Scorpion stands over the fallen fighter as the knockout result appears' }
+      ],
+      description: 'A Unity 6 fighting game prototype set in a stone courtyard. Face an AI opponent in 99-second rounds, closing the gap with a sprint and chaining punches and kicks through timed combo inputs.',
+      features: [
+        'Light and heavy strikes, kicks, blocking, and a combo input buffer',
+        'Animation-driven hitboxes with hitstop, knockback, and impact effects',
+        'Player vs. AI rounds and an AI vs. AI demo mode',
+        'Keyboard and gamepad input, a dynamic fight camera, and slow-motion knockouts',
+        'Lantern lighting, layered mountain scenery, and a round HUD'
+      ],
+      tech: ['Unity 6', 'C#', 'URP', 'Unity Input System', 'Humanoid Animation', 'Combat AI']
+    },
     'men-of-metal': {
       title: 'Men of Metal (Arena Forge)',
       category: '2D Fantasy Strategy',
