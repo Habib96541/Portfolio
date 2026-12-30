@@ -1763,15 +1763,18 @@ button {
   background: linear-gradient(transparent, var(--bg-secondary));
 }
 
-.modal-header:has(img[src^="assets/images/flying-kernels/screens/"]) {
+.modal-header:has(img[src^="assets/images/flying-kernels/screens/"]),
+.modal-header:has(img[src^="assets/images/air-hockey-wack/screens/"]) {
   height: clamp(300px, 62vh, 640px);
 }
 
-.modal-header:has(img[src^="assets/images/flying-kernels/screens/"])::after {
+.modal-header:has(img[src^="assets/images/flying-kernels/screens/"])::after,
+.modal-header:has(img[src^="assets/images/air-hockey-wack/screens/"])::after {
   display: none;
 }
 
-.modal-header img[src^="assets/images/flying-kernels/screens/"] {
+.modal-header img[src^="assets/images/flying-kernels/screens/"],
+.modal-header img[src^="assets/images/air-hockey-wack/screens/"] {
   object-fit: contain;
 }
 
@@ -1875,11 +1878,13 @@ button {
   box-shadow: var(--shadow-glow-purple);
 }
 
-.modal-gallery-grid:has(img[src^="assets/images/flying-kernels/screens/"]) {
+.modal-gallery-grid:has(img[src^="assets/images/flying-kernels/screens/"]),
+.modal-gallery-grid:has(img[src^="assets/images/air-hockey-wack/screens/"]) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.modal-gallery-thumb:has(img[src^="assets/images/flying-kernels/screens/"]) {
+.modal-gallery-thumb:has(img[src^="assets/images/flying-kernels/screens/"]),
+.modal-gallery-thumb:has(img[src^="assets/images/air-hockey-wack/screens/"]) {
   height: auto;
   aspect-ratio: 9 / 16;
 }

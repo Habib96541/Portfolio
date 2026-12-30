@@ -377,6 +377,25 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       tech: ['Unity 2D', 'C#', 'Unity Input System', 'Procedural Generation', 'Object Pooling']
     },
+    'air-hockey-wack': {
+      title: 'Air Hockey Wack',
+      category: '2D Arcade Sports Game',
+      image: 'assets/images/air-hockey-wack/cover.webp',
+      imageAlt: 'Air Hockey Wack gameplay, match results, and puck shop',
+      description: 'A mobile air hockey game built in Unity with touch-controlled mallets, physics-driven puck movement, and customizable neon tables.',
+      features: [
+        'Solo matches against CPU opponents and same-device 1v1 and 2v2 play',
+        'Online rooms joined by code, with host-authoritative puck physics in Mirror and Firebase-backed room services',
+        'Ghost Puck, Freeze Puck, and Speed Surge challenge modes',
+        'Unlockable puck and table finishes, match records, and achievements'
+      ],
+      tech: ['Unity 2D', 'C#', 'Mirror Networking', 'Firebase Realtime Database', 'Android'],
+      gallery: [
+        { src: 'assets/images/air-hockey-wack/screens/gameplay.webp', alt: 'Neon air hockey rink with two mallets and a moving puck' },
+        { src: 'assets/images/air-hockey-wack/screens/results.webp', alt: 'Victory screen showing a 3–1 win against the CPU' },
+        { src: 'assets/images/air-hockey-wack/screens/puck-shop.webp', alt: 'Puck shop showing neon finishes and their unlock prices' }
+      ]
+    },
     'no-break': {
       title: 'No Break',
       category: '3D Endless Action Driving',
