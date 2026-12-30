@@ -161,7 +161,7 @@
         </div>
         <div class="hero-stats">
           <div class="stat-item">
-            <div class="stat-number" data-count="15">15</div>
+            <div class="stat-number" data-count="17">17</div>
             <div class="stat-label">Projects</div>
           </div>
           <div class="stat-item">
@@ -422,6 +422,29 @@
 
       <!-- Projects Grid -->
       <div class="projects-grid" id="projects-grid">
+        <!-- Men of Metal -->
+        <div class="project-card reveal" id="men-of-metal" data-category="2d" data-project="men-of-metal">
+          <div class="project-card-image">
+            <img src="assets/images/men_of_metal_menu.webp" alt="Men of Metal title screen with a pixel-art castle at dusk" width="1440" height="810" loading="lazy" decoding="async">
+            <span class="project-card-category">2D Game</span>
+            <div class="project-card-overlay">
+              <div class="overlay-actions">
+                <button type="button" class="overlay-btn" title="View Details" aria-label="View Men of Metal details">&#128269;</button>
+              </div>
+            </div>
+          </div>
+          <div class="project-card-content">
+            <h3>Men of Metal (Arena Forge)</h3>
+            <p>A 2D fantasy strategy game where you build a castle, equip a hero, and ride into campaign battles on horseback or by dragon.</p>
+            <div class="project-tech-tags">
+              <span class="project-tech-tag">Unity 6</span>
+              <span class="project-tech-tag">C#</span>
+              <span class="project-tech-tag">Castle Building</span>
+              <span class="project-tech-tag">Campaign Combat</span>
+            </div>
+          </div>
+        </div>
+
         <!-- SnapDoor -->
         <div class="project-card reveal" id="snapdoor" data-category="2d" data-project="snapdoor">
           <div class="project-card-image">
@@ -1055,6 +1078,11 @@
         <div class="modal-category" id="modal-category"></div>
         <p class="modal-description" id="modal-description"></p>
         
+        <section class="modal-gameplay" id="modal-gameplay" hidden>
+          <h4>Gameplay Preview</h4>
+          <video id="modal-gameplay-video" controls playsinline preload="none" aria-label="Gameplay preview"></video>
+        </section>
+
         <!-- Media Gallery Screenshots -->
         <div class="modal-gallery-container" id="modal-gallery-container" style="display: none;">
           <h4 style="font-family: var(--font-heading); margin: 16px 0 8px; color: var(--color-text);">📸 Screenshots & Media Gallery</h4>

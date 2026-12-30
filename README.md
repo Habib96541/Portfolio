@@ -38,6 +38,7 @@ Live Website (GitHub Pages): **[https://habib96541.github.io/Portfolio/](https:/
 14. **Crystal Match Puzzle** — Match-3 casual mobile puzzle with combo systems.
 15. **Air Quality Index Prediction** — B.Sc. thesis project using Convolutional Neural Networks (CNN) in TensorFlow.
 16. **SnapDoor** — 2D parkour platformer built in Unity and C#, with procedurally assembled courses and timed door-unlock challenges. [Project details and screenshots](https://habib96541.github.io/Portfolio/#snapdoor)
+17. **[Men of Metal (Arena Forge)](https://habib96541.github.io/Portfolio/#men-of-metal)** — Unity 6 fantasy strategy game with castle construction, hero loadouts, and campaign battles on foot, horseback, or by dragon.
 
 ---
 

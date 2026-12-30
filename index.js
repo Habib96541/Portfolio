@@ -337,6 +337,27 @@ document.addEventListener('DOMContentLoaded', () => {
   // 11. PROJECT MODAL
   // ==========================================
   const projectData = {
+    'men-of-metal': {
+      title: 'Men of Metal (Arena Forge)',
+      category: '2D Fantasy Strategy',
+      image: 'assets/images/men_of_metal_menu.webp',
+      imageAlt: 'Men of Metal title screen with a pixel-art castle at dusk',
+      description: 'Build up a village fortress, outfit a hero, and take your army through a fantasy campaign. In battle, switch between fighting on foot, riding a horse, and attacking from the air on a dragon.',
+      features: [
+        'Grid-based castle expansion with placeable archers and cannons',
+        'Hero customization with armor, weapons, and saved loadouts',
+        'Weapon upgrades, horse training, and a dragon hatchery',
+        'Campaign progression with star ratings and battle rewards'
+      ],
+      tech: ['Unity 6', 'C#', '2D URP', 'ScriptableObjects'],
+      gallery: [
+        { src: 'assets/images/men_of_metal_menu.webp', alt: 'Men of Metal title screen with a pixel-art castle at dusk' },
+        { src: 'assets/images/men_of_metal_castle.webp', alt: 'Castle construction grid showing available expansion tiles' },
+        { src: 'assets/images/men_of_metal_loadout.webp', alt: 'Hero equipment screen with a weapon inventory and armored character preview' },
+        { src: 'assets/images/men_of_metal_battle.webp', alt: 'A dragon breathes fire toward the enemy castle during a campaign battle' }
+      ],
+      video: 'assets/videos/men_of_metal_gameplay.mp4'
+    },
     'snapdoor': {
       title: 'SnapDoor',
       category: '2D Parkour Platformer',
@@ -618,6 +639,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const modalOverlay = document.getElementById('project-modal');
   const modalClose = document.getElementById('modal-close');
+  const modalGameplay = document.getElementById('modal-gameplay');
+  const gameplayVideo = document.getElementById('modal-gameplay-video');
 
   // Open modal on project card click
   projectCards.forEach(card => {
@@ -628,10 +651,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const modalImage = document.getElementById('modal-image');
       modalImage.src = data.image;
-      modalImage.alt = data.title + ' screenshot';
+      modalImage.alt = data.imageAlt || data.title + ' screenshot';
       document.getElementById('modal-title').textContent = data.title;
       document.getElementById('modal-category').textContent = data.category;
       document.getElementById('modal-description').textContent = data.description;
+
+      modalGameplay.hidden = !data.video;
+      if (data.video) {
+        gameplayVideo.poster = data.image;
+        gameplayVideo.src = data.video;
+        gameplayVideo.setAttribute('aria-label', data.title + ' gameplay preview');
+      }
 
       // Render Screenshots Gallery
       const galleryContainer = document.getElementById('modal-gallery-container');
@@ -639,9 +669,24 @@ document.addEventListener('DOMContentLoaded', () => {
       if (galleryContainer && galleryGrid) {
         if (data.gallery && data.gallery.length > 0) {
           galleryContainer.style.display = 'block';
-          galleryGrid.innerHTML = data.gallery.map(img => 
-            `<img src="${img}" class="modal-gallery-thumb" alt="Screenshot" onclick="document.getElementById('modal-image').src='${img}'">`
-          ).join('');
+          galleryGrid.replaceChildren(...data.gallery.map((screenshot, index) => {
+            const { src, alt } = typeof screenshot === 'string'
+              ? { src: screenshot, alt: data.title + ' screenshot ' + (index + 1) }
+              : screenshot;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'modal-gallery-thumb';
+
+            const thumbnail = document.createElement('img');
+            thumbnail.src = src;
+            thumbnail.alt = alt;
+            button.append(thumbnail);
+            button.addEventListener('click', () => {
+              modalImage.src = src;
+              modalImage.alt = alt;
+            });
+            return button;
+          }));
         } else {
           galleryContainer.style.display = 'none';
         }
@@ -676,12 +721,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       modalOverlay.classList.add('active');
+      modalOverlay.querySelector('.modal').scrollTop = 0;
       document.body.style.overflow = 'hidden';
     });
   });
 
   // Close modal
   function closeModal() {
+    if (!modalGameplay.hidden) gameplayVideo.pause();
     modalOverlay.classList.remove('active');
     document.body.style.overflow = 'auto';
   }
