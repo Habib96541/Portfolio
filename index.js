@@ -337,6 +337,25 @@ document.addEventListener('DOMContentLoaded', () => {
   // 11. PROJECT MODAL
   // ==========================================
   const projectData = {
+    'snapdoor': {
+      title: 'SnapDoor',
+      category: '2D Parkour Platformer',
+      image: 'assets/images/snapdoor_lava_door.png',
+      description: 'Sprint, jump, and slide through trap-filled courses. At the exit, complete a timed sequence of reaction and memory challenges to unlock the door.',
+      gallery: [
+        'assets/images/snapdoor_lava_door.png',
+        'assets/images/snapdoor_lava_platforms.png',
+        'assets/images/snapdoor_color_challenge.png'
+      ],
+      features: [
+        'Parkour movement with jump buffering, coyote time, and sliding',
+        'Seeded modular courses with biome-specific hazards and checkpoints',
+        'Timed door challenges with color sequences, rapid taps, and moving targets',
+        'Dedicated practice mode for door challenges',
+        'Keyboard, gamepad, and touch controls'
+      ],
+      tech: ['Unity 2D', 'C#', 'Unity Input System', 'Procedural Generation', 'Object Pooling']
+    },
     'no-break': {
       title: 'No Break',
       category: '3D Endless Action Driving',

@@ -12,7 +12,7 @@ Live Website (GitHub Pages): **[https://habib96541.github.io/Portfolio/](https:/
 
 ---
 
-## 🚀 Featured Projects with Full Source Code & Builds
+## 🚀 Featured Projects
 
 1. **Retro Aero Fighter** — 2D Vertical scrolling aircraft shooter for Android with Object Pooling, dual firing modes (Auto Fire / Manual Fire), fuel system, and ad reward options.
    - 📦 **[Google Drive Source & APK Build](https://drive.google.com/drive/folders/10pALE4_YrOIkIJhc73QHukRZDhaTGKq2)**
@@ -37,6 +37,7 @@ Live Website (GitHub Pages): **[https://habib96541.github.io/Portfolio/](https:/
 13. **Zombie Defense** — 3D tower defense with wave spawning & NavMesh pathfinding.
 14. **Crystal Match Puzzle** — Match-3 casual mobile puzzle with combo systems.
 15. **Air Quality Index Prediction** — B.Sc. thesis project using Convolutional Neural Networks (CNN) in TensorFlow.
+16. **SnapDoor** — 2D parkour platformer built in Unity and C#, with procedurally assembled courses and timed door-unlock challenges. [Project details and screenshots](https://habib96541.github.io/Portfolio/#snapdoor)
 
 ---
 
