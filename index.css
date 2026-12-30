@@ -1778,6 +1778,19 @@ button {
   object-fit: contain;
 }
 
+.modal-header:has(img[src^="assets/images/get_home_safe"]) {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.modal-header:has(img[src^="assets/images/get_home_safe"])::after {
+  display: none;
+}
+
+.modal-header img[src^="assets/images/get_home_safe"] {
+  object-fit: contain;
+}
+
 .modal-close {
   position: absolute;
   top: 16px;

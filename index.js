@@ -415,6 +415,31 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'assets/images/air-hockey-wack/screens/puck-shop.webp', alt: 'Puck shop showing neon finishes and their unlock prices' }
       ]
     },
+    'get-home-safe': {
+      title: 'Get Home Safe',
+      category: 'Educational Board Game',
+      image: 'assets/images/get_home_safe.webp',
+      imageAlt: 'Get Home Safe main menu with neon Play Game and settings buttons',
+      description: 'A digital adaptation of a tabletop game about staying safe on a night out. Players take turns navigating the board and discussing realistic scenarios, while a facilitator can pause play to guide the discussion.',
+      gallery: [
+        { src: 'assets/images/get_home_safe.webp', alt: 'Get Home Safe main menu' },
+        { src: 'assets/images/get_home_safe_board.webp', alt: 'Tabletop board and team roster' },
+        { src: 'assets/images/get_home_safe_modes.webp', alt: 'Individual and team mode selection' },
+        { src: 'assets/images/get_home_safe_spinner.webp', alt: 'Digital spinner and target challenge' }
+      ],
+      features: [
+        'Individual and team play with a shared turn-based board',
+        'Interactive board with zoom, pan, and active-token tracking',
+        'Scenario cards with branching outcomes and retry challenges',
+        'Animated spinner and dice with configurable session settings',
+        'Facilitator controls for discussion pauses, audio, and reduced motion'
+      ],
+      tech: ['Unity 6', 'C#', 'Unity UI', 'TextMesh Pro', 'Windows'],
+      linksHeading: 'Campaign Website',
+      links: [
+        { label: 'Explore the Get Home Safe campaign', url: 'https://www.gethomesafe.info/', icon: '🌐' }
+      ]
+    },
     'no-break': {
       title: 'No Break',
       category: '3D Endless Action Driving',
@@ -759,6 +784,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const linksContainer = document.getElementById('modal-links-container');
       const linksGrid = document.getElementById('modal-links-grid');
       if (linksContainer && linksGrid) {
+        const linksHeading = document.getElementById('modal-links-heading');
+        if (linksHeading) {
+          linksHeading.textContent = data.linksHeading || '📦 Full Source Code & Downloads';
+        }
         if (data.links && data.links.length > 0) {
           linksContainer.style.display = 'block';
           linksGrid.innerHTML = data.links.map(l => 

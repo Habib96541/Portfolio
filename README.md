@@ -42,6 +42,8 @@ Live Website (GitHub Pages): **[https://habib96541.github.io/Portfolio/](https:/
 18. **[Flying Kernels](https://habib96541.github.io/Portfolio/#flying-kernels)** — A cinema-themed Unity arcade game for Android with timed kernel catches, combos, and a wizard-powered second mode.
 19. **[Air Hockey Wack](https://habib96541.github.io/Portfolio/#air-hockey-wack)** — 2D arcade air hockey for Android, built in Unity with CPU opponents, same-device singles and doubles, and online room codes using Mirror and Firebase.
 20. **[Stone Lantern Courtyard](https://habib96541.github.io/Portfolio/#stone-lantern-courtyard)** — Unity 6 martial arts prototype with timed combos, animation-driven hitboxes, and player vs. AI and AI vs. AI modes.
+21. **[Get Home Safe](https://habib96541.github.io/Portfolio/#get-home-safe)** — Educational digital board game built in Unity and C#, with individual and team play, branching scenarios, and facilitator controls.
+    - **[Get Home Safe campaign](https://www.gethomesafe.info/)**
 
 ---
 
