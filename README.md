@@ -8,7 +8,7 @@ Live Website (GitHub Pages): **[https://habib96541.github.io/Portfolio/](https:/
 
 ## 👨‍💻 About Me
 
-**Md. Habib** is a **Game Developer** at **Sparktech Agency** and a Computer Science & Engineering graduate from Green University of Bangladesh. He previously worked at **Join Venture AI** through **October 31, 2026**. His projects include 2D and 3D games, AR/VR experiences, and interactive applications built with **Unity** and **C#**.
+**Md. Habib** is a **Game Developer** at **Sparktech Agency** and a Computer Science & Engineering graduate from Green University of Bangladesh. He previously worked at **Join Venture AI** through **October 31, 2026**. He has built **150+ projects** spanning 2D and 3D games, AR/VR experiences, and interactive applications with **Unity** and **C#**.
 
 ---
 
