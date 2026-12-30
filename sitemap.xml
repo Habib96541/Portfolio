@@ -3,13 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://habib96541.github.io/Portfolio/</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
     <image:image>
       <image:loc>https://habib96541.github.io/Portfolio/assets/images/hero_avatar.jpg</image:loc>
       <image:title>Md. Habib - Game Developer in Bangladesh</image:title>
-      <image:caption>Portrait of Md. Habib, Game Developer at Join Venture AI in Dhaka, Bangladesh</image:caption>
     </image:image>
   </url>
 </urlset>

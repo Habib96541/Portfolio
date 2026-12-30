@@ -6,17 +6,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   // ==========================================
-  // 1. PRELOADER
-  // ==========================================
-  const preloader = document.getElementById('preloader');
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      preloader.classList.add('hidden');
-      document.body.style.overflow = 'auto';
-    }, 2000);
-  });
-
-  // ==========================================
   // 2. CUSTOM CURSOR
   // ==========================================
   const cursorDot = document.getElementById('cursor-dot');
@@ -159,10 +148,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('data-section') === current) {
-        link.classList.add('active');
-      }
+      const active = link.dataset.section === current;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
 
     // Back to top button
@@ -175,6 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // Back to top click
   document.getElementById('back-to-top').addEventListener('click', () => {
@@ -187,17 +177,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const hamburger = document.getElementById('hamburger');
   const navLinksContainer = document.getElementById('nav-links');
 
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navLinksContainer.classList.toggle('active');
-  });
+  function setMenuOpen(open) {
+    hamburger.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    navLinksContainer.classList.toggle('active', open);
+  }
+
+  hamburger.addEventListener('click', () => setMenuOpen(!hamburger.classList.contains('active')));
 
   // Close menu on link click
   navLinksContainer.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      navLinksContainer.classList.remove('active');
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && hamburger.classList.contains('active')) {
+      setMenuOpen(false);
+      hamburger.focus();
+    }
   });
 
   // ==========================================
@@ -205,12 +202,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   const typedTextEl = document.getElementById('typed-text');
   const phrases = [
-    'Junior Game Developer',
+    'Unity Game Developer',
     'Unity Specialist',
     'AR/VR Creator',
     'C# Programmer',
-    'XR Developer',
-    '@ Join Venture AI'
+    'XR Developer'
   ];
   let phraseIndex = 0;
   let charIndex = 0;
@@ -259,6 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     rootMargin: '0px 0px -50px 0px'
   });
 
+  document.documentElement.classList.add('has-reveal-animations');
   revealElements.forEach(el => revealObserver.observe(el));
 
   // ==========================================
@@ -359,17 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Custom Vehicle Controller with realistic wheel friction & drifting physics',
         'Multiple Environment Tracks & Custom Garage Upgrades'
       ],
-      tech: ['Unity 3D', 'C#', 'Vehicle Physics', 'NavMesh AI', 'Shader Graph', 'Object Pooling', 'Mobile & PC'],
-      gallery: [
-        'assets/images/no_break_ss1.jpg',
-        'assets/images/no_break_ss2.jpg',
-        'assets/images/no_break_ss3.jpg'
-      ],
-      video: {
-        title: 'No Break — Official Gameplay Showcase Trailer',
-        thumbnail: 'assets/images/no_break_ss1.jpg',
-        url: 'assets/videos/no_break_preview.mp4'
-      }
+      tech: ['Unity 3D', 'C#', 'Vehicle Physics', 'NavMesh AI', 'Shader Graph', 'Object Pooling', 'Mobile & PC']
     },
         'why-me': {
       title: 'Why Me',
@@ -620,7 +607,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = projectData[projectId];
       if (!data) return;
 
-      document.getElementById('modal-image').src = data.image;
+      const modalImage = document.getElementById('modal-image');
+      modalImage.src = data.image;
+      modalImage.alt = data.title + ' screenshot';
       document.getElementById('modal-title').textContent = data.title;
       document.getElementById('modal-category').textContent = data.category;
       document.getElementById('modal-description').textContent = data.description;
@@ -636,24 +625,6 @@ document.addEventListener('DOMContentLoaded', () => {
           ).join('');
         } else {
           galleryContainer.style.display = 'none';
-        }
-      }
-
-      // Render Video Preview Player
-      const videoContainer = document.getElementById('modal-video-container');
-      const videoWrapper = document.getElementById('modal-video-wrapper');
-      if (videoContainer && videoWrapper) {
-        if (data.video) {
-          videoContainer.style.display = 'block';
-          videoWrapper.innerHTML = `
-            <div class="video-placeholder" style="background-image: linear-gradient(135deg, rgba(15,15,30,0.85), rgba(5,5,15,0.95)), url('${data.video.thumbnail}'); background-size: cover; background-position: center;">
-              <div class="video-placeholder-play" onclick="this.parentElement.innerHTML='<video controls autoplay style=\\'width:100%;height:100%;object-fit:cover;\\'><source src=\\'${data.video.url}\\' type=\\'video/mp4\\'>Your browser does not support HTML5 video.</video>'">▶</div>
-              <h3 style="font-size: 1.1rem; margin-bottom: 4px; color: #fff;">${data.video.title}</h3>
-              <p style="font-size: 0.85rem; opacity: 0.8; color: #cbd5e1;">Click button to play gameplay trailer preview</p>
-            </div>
-          `;
-        } else {
-          videoContainer.style.display = 'none';
         }
       }
 
@@ -708,29 +679,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // 12. CONTACT FORM
   // ==========================================
   const contactForm = document.getElementById('contact-form');
-  const formSuccess = document.getElementById('form-success');
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
 
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    // Simulate form submission
-    const submitBtn = document.getElementById('form-submit-btn');
-    submitBtn.textContent = '⏳ Sending...';
-    submitBtn.disabled = true;
-
-    setTimeout(() => {
-      contactForm.style.display = 'none';
-      formSuccess.classList.add('show');
-      submitBtn.textContent = '🚀 Send Message';
-      submitBtn.disabled = false;
-
-      // Reset after 5 seconds
-      setTimeout(() => {
-        contactForm.style.display = 'block';
-        formSuccess.classList.remove('show');
-        contactForm.reset();
-      }, 5000);
-    }, 1500);
+    const fields = new FormData(contactForm);
+    const subject = fields.get('subject') || 'Portfolio inquiry';
+    const message = fields.get('message').trim().replace(/\r?\n/g, '\r\n');
+    const body = [message, '', fields.get('name').trim(), fields.get('email').trim()].join('\r\n');
+    window.location.href = contactForm.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
 
   // ==========================================
@@ -755,25 +711,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
-
-  // ==========================================
-  // 14. SMOOTH SCROLL FOR ANCHOR LINKS
-  // ==========================================
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetId = anchor.getAttribute('href');
-      if (targetId === '#') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      const target = document.querySelector(targetId);
-      if (target) {
-        const offsetTop = target.offsetTop - 80;
-        window.scrollTo({ top: offsetTop, behavior: 'smooth' });
-      }
-    });
-  });
 
   // ==========================================
   // 15. PARALLAX EFFECT ON HERO
@@ -901,43 +838,6 @@ document.addEventListener('DOMContentLoaded', () => {
       animateParticles();
     }
   });
-
-  // ==========================================
-  // 21. RESUME DOWNLOAD HANDLER
-  // ==========================================
-  document.querySelectorAll('a[href="#contact"]').forEach(link => {
-    if (link.textContent.includes('Download Resume')) {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        // Attempt to download the CV file
-        const a = document.createElement('a');
-        a.href = 'LuxSleek_CV__1_.pdf';
-        a.download = 'Md_Habib_Resume.pdf';
-        a.click();
-      });
-    }
-  });
-
-  // ==========================================
-  // 22. IMAGE LAZY LOADING
-  // ==========================================
-  const images = document.querySelectorAll('img[src]');
-  if ('IntersectionObserver' in window) {
-    const imgObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          img.style.opacity = '1';
-          imgObserver.unobserve(img);
-        }
-      });
-    });
-    images.forEach(img => {
-      img.style.opacity = '0';
-      img.style.transition = 'opacity 0.5s ease';
-      imgObserver.observe(img);
-    });
-  }
 
   // ==========================================
   // 23. GLITCH EFFECT ON HERO NAME (ON HOVER)

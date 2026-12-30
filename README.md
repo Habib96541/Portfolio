@@ -3,13 +3,12 @@
 ![Portfolio Preview](assets/images/hero_avatar.jpg)
 
 Live Website (GitHub Pages): **[https://habib96541.github.io/Portfolio/](https://habib96541.github.io/Portfolio/)**  
-Live Website (Vercel): **[https://vercel.com/new](https://vercel.com/new)** (Connect `Habib96541/Portfolio`)
 
 ---
 
 ## 👨‍💻 About Me
 
-**Md. Habib** is a **Junior Game Developer** at **Join Venture AI** (Aqua Tower, Mohakhali C/A, Dhaka) and a Computer Science & Engineering graduate from Green University. Experienced in building 2D/3D games, AR/VR experiences, and interactive applications using **Unity Engine** and **C#**.
+**Md. Habib** is a **Game Developer** at **Sparktech Agency** and a Computer Science & Engineering graduate from Green University of Bangladesh. He previously worked at **Join Venture AI** through **October 31, 2026**. His projects include 2D and 3D games, AR/VR experiences, and interactive applications built with **Unity** and **C#**.
 
 ---
 
