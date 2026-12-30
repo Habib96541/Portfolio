@@ -470,6 +470,25 @@ document.addEventListener('DOMContentLoaded', () => {
         { label: '📦 Full Source Code & Delivery Build (.APK/Zip)', url: 'https://drive.google.com/drive/folders/16_jZKs9s5U6-Esi3QiF6QM3uHGwFKlLI?usp=sharing', icon: '📁' }
       ]
     },
+    'flying-kernels': {
+      title: 'Flying Kernels',
+      category: '2D Mobile Arcade',
+      image: 'assets/images/flying-kernels/cover.webp',
+      imageAlt: 'Popcorn bursting out of a red-striped bucket',
+      description: 'Flying Kernels is a cinema-themed arcade game built in Unity for Android. Tap flying kernels before they land, build combos, and fill the popcorn bucket before time runs out. In Disappearing Kernels, a 3D wizard casts spells that move targets around the playfield.',
+      gallery: [
+        { src: 'assets/images/flying-kernels/screens/flying-kernels.webp', alt: 'Flying Kernels round with the popcorn machine, countdown, and combo meter' },
+        { src: 'assets/images/flying-kernels/screens/disappearing-kernels.webp', alt: 'Disappearing Kernels round with the wizard, staff charge meter, and catch target' },
+        { src: 'assets/images/flying-kernels/screens/main-menu.webp', alt: 'Cinema-themed main menu with Start and Settings controls' }
+      ],
+      features: [
+        'Timed kernel catches, combo bonuses, gold kernels, and green hazards',
+        'A 50-level Disappearing Kernels mode with a reactive 3D wizard',
+        'Portrait touch controls and safe-area layouts for phones and tablets',
+        'Pooled gameplay objects and particle effects'
+      ],
+      tech: ['Unity 6', 'C#', 'Android', 'Universal Render Pipeline', 'Unity Input System', 'Object Pooling']
+    },
     'retro-aero': {
       title: 'Retro Aero Fighter',
       category: '2D Arcade Shooter',

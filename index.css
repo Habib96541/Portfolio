@@ -1763,6 +1763,18 @@ button {
   background: linear-gradient(transparent, var(--bg-secondary));
 }
 
+.modal-header:has(img[src^="assets/images/flying-kernels/screens/"]) {
+  height: clamp(300px, 62vh, 640px);
+}
+
+.modal-header:has(img[src^="assets/images/flying-kernels/screens/"])::after {
+  display: none;
+}
+
+.modal-header img[src^="assets/images/flying-kernels/screens/"] {
+  object-fit: contain;
+}
+
 .modal-close {
   position: absolute;
   top: 16px;
@@ -1861,6 +1873,15 @@ button {
   border-color: var(--accent-primary);
   transform: scale(1.03);
   box-shadow: var(--shadow-glow-purple);
+}
+
+.modal-gallery-grid:has(img[src^="assets/images/flying-kernels/screens/"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.modal-gallery-thumb:has(img[src^="assets/images/flying-kernels/screens/"]) {
+  height: auto;
+  aspect-ratio: 9 / 16;
 }
 
 .modal-gameplay h4,
